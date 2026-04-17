@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Interaktif HTML</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    color: #00ffcc;
+    background: black;
+}
+
+/* BACKGROUND ANIMASI */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(black, #001f1f);
+    z-index: -1;
+}
+
+/* SLIDE */
+.slide {
+    display: none;
+    padding: 50px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.active {
+    display: block;
+}
+
+/* TEXT */
+h1, h2 {
+    color: #00ffcc;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* BOX */
+.box {
+    background: rgba(0,255,204,0.05);
+    padding: 20px;
+    border-left: 3px solid #00ffcc;
+    margin-top: 20px;
+}
+
+/* NAV */
+.nav {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    background: transparent;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: black;
+}
+
+/* TYPING EFFECT */
+.code {
+    white-space: pre;
+    border-right: 2px solid #00ffcc;
+    overflow: hidden;
+    width: 0;
+    animation: typing 4s steps(40, end) forwards;
+}
+
+@keyframes typing {
+    from {width: 0;}
+    to {width: 100%;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+<h1>📘 Buku Interaktif HTML</h1>
+<p>
+HTML (HyperText Markup Language) adalah bahasa standar yang digunakan untuk membangun struktur dan mengatur konten pada halaman web.
+ Dengan menggunakan sistem penandaan yang disebut tags, HTML bertugas menentukan bagian mana yang menjadi judul, paragraf, gambar,
+  hingga tautan, sehingga browser dapat menampilkan informasi tersebut secara teratur dan saling terhubung antarhalaman melalui internet.
+<div class="box">
+HTML bukan sekadar bahasa biasa, tetapi merupakan struktur utama yang menentukan bagaimana sebuah halaman ditampilkan oleh browser.
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+<h2>Pengertian HTML (Penjelasan Lengkap)</h2>
+<p>
+HTML (HyperText Markup Language) adalah bahasa standar yang digunakan untuk merancang dan menyusun kerangka dasar sebuah halaman web.
+ Dengan menggunakan sistem penandaan yang disebut tag, HTML berfungsi untuk mengatur posisi dan jenis konten—seperti menentukan mana 
+ yang merupakan judul, teks paragraf, gambar, hingga tautan—sehingga browser dapat menampilkan informasi tersebut secara terstruktur 
+ dan saling terhubung di internet.
+</p>
+
+<p>
+Disebut “markup” karena HTML menggunakan tag untuk menandai bagian-bagian tertentu dari dokumen, seperti judul, paragraf, dan gambar.
+</p>
+
+<p>
+Berbeda dengan bahasa pemrograman seperti Python atau JavaScript, HTML tidak memiliki logika seperti perulangan atau kondisi.  
+Namun HTML adalah dasar yang wajib dipahami sebelum masuk ke dunia pemrograman web.
+</p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+<h2>Bagaimana HTML Bekerja?</h2>
+
+<p>
+Saat kamu membuka sebuah website, browser seperti Chrome akan membaca file HTML dan menerjemahkannya menjadi tampilan visual.
+</p>
+
+<div class="box code">
+&lt;h1&gt;Halo Dunia&lt;/h1&gt;
+</div>
+
+<p>
+Kode di atas akan ditampilkan sebagai teks besar “Halo Dunia” di layar.
+</p>
+
+<p>
+Artinya, HTML berfungsi sebagai “kerangka” dari sebuah website.
+</p>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+<h2>Struktur Dasar HTML</h2>
+
+<p>
+Setiap file HTML memiliki struktur dasar yang wajib ada:
+</p>
+
+<div class="box code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Judul&lt;/title&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+
+Isi halaman
+&lt;/body&gt;
+&lt;/html&gt;
+</div>
+
+<p>
+Struktur ini membantu browser memahami isi dan susunan halaman.
+</p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+<h2>Penjelasan Setiap Bagian</h2>
+
+<p>
+&lt;html&gt; → elemen utama yang membungkus semua konten 
+<p>
+&lt;head&gt; → berisi metadata (judul, CSS, dll)  
+<P>
+&lt;body&gt; → bagian yang ditampilkan ke pengguna  
+</p>
+
+<p>
+Memahami struktur ini sangat penting karena semua website dibangun dari sini.
+</p>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+<h2>Kesimpulan</h2>
+
+<p>
+HTML adalah langkah pertama untuk menjadi web developer.  
+Tanpa HTML, kamu tidak bisa membuat tampilan website.
+</p>
+
+<div class="box">
+Mulailah dari HTML → lanjut ke CSS → lalu JavaScript.
+</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+<button onclick="prev()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(i){
+    slides.forEach(s => s.classList.remove("active"));
+    slides[i].classList.add("active");
+}
+
+function next(){
+    // Cek: Jika index sekarang kurang dari jumlah total slide dikurang 1
+    if(slideIndex < slides.length - 1) {
+        slideIndex++;
+        showSlide(slideIndex);
+    } else {
+        alert("Kamu sudah sampai di akhir bab! 🎉");
+    }
+}
+
+function prev(){
+    // Cek: Jika index lebih dari 0, baru boleh mundur
+    if(slideIndex > 0) {
+        slideIndex--;
+        showSlide(slideIndex);
+    }
+}
+</script>
+
+</body>
+</html>
